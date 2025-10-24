@@ -3,7 +3,7 @@ import { useRef, useState, useEffect } from "react";
 import { 
   Mail, Phone, MapPin, Github, Linkedin, ExternalLink,
   Code2, Database, Server, GitBranch, Briefcase, GraduationCap,
-  Award, Users, Target, Zap, MessageSquare, ChevronDown, Menu, X
+  Award, Users, Target, Zap, MessageSquare, ChevronDown, Menu, X, ArrowUp
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -79,6 +79,7 @@ const certifications = [
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const { scrollYProgress } = useScroll();
   const heroRef = useRef(null);
   const aboutRef = useRef(null);
@@ -114,6 +115,8 @@ export default function Portfolio() {
         return false;
       });
       if (current) setActiveSection(current);
+      
+      setShowScrollTop(window.scrollY > 500);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -122,6 +125,11 @@ export default function Portfolio() {
 
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
+  const y = useTransform(scrollYProgress, [0, 0.3], [0, 150]);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -196,8 +204,14 @@ export default function Portfolio() {
 
       <motion.div style={{ opacity, scale }}>
         <section id="home" ref={heroRef} className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(76,29,149,0.1),transparent_50%)]" />
+          <motion.div 
+            style={{ y }} 
+            className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" 
+          />
+          <motion.div 
+            style={{ y: useTransform(scrollYProgress, [0, 0.3], [0, 100]) }} 
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(76,29,149,0.1),transparent_50%)]" 
+          />
           
           <div className="max-w-4xl mx-auto px-6 lg:px-16 text-center relative z-10">
             <motion.div
@@ -730,6 +744,26 @@ export default function Portfolio() {
           <p>© 2025 Mark Angelo D. Culiat. All rights reserved.</p>
         </div>
       </footer>
+
+      {showScrollTop && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          className="fixed bottom-8 right-8 z-40"
+        >
+          <Button
+            variant="default"
+            size="icon"
+            onClick={scrollToTop}
+            className="rounded-full shadow-lg hover:shadow-xl transition-shadow"
+            aria-label="Scroll to top"
+            data-testid="button-scroll-to-top"
+          >
+            <ArrowUp className="w-5 h-5" />
+          </Button>
+        </motion.div>
+      )}
     </div>
   );
 }

@@ -1,16 +1,40 @@
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { 
-  Mail, Phone, MapPin, Github, Linkedin, ExternalLink,
-  Code2, Database, Server, GitBranch, Briefcase, GraduationCap,
-  Award, Users, Target, Zap, MessageSquare, ChevronDown, Menu, X, ArrowUp
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  ExternalLink,
+  Code2,
+  Database,
+  Server,
+  GitBranch,
+  Briefcase,
+  GraduationCap,
+  Award,
+  Users,
+  Target,
+  Zap,
+  MessageSquare,
+  ChevronDown,
+  Menu,
+  X,
+  ArrowUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useTypingEffect } from "@/hooks/use-typing-effect";
 
-const AnimatedSection = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
+const AnimatedSection = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -30,24 +54,35 @@ const AnimatedSection = ({ children, className = "" }: { children: React.ReactNo
 const projects = [
   {
     id: 1,
-    title: "Best Outfits Today",
+    title: "Best Outfits Today (Contributor)",
     url: "https://app.bestoutfitstoday.com/",
-    description: "A modern web application for fashion and outfit recommendations with an intuitive user interface.",
-    tech: ["React.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    description:
+      "A modern web application for fashion and outfit recommendations with an intuitive user interface.",
+    tech: ["React", "Node.js", "NEONDB", "POSTCSS", "Tailwind CSS"],
   },
   {
     id: 2,
-    title: "TNUCHAMU Organization Platform",
-    url: "https://app.tnuchamu.org/",
-    description: "Organization management platform with comprehensive features for member coordination and resource management.",
-    tech: ["Angular", "Express.js", "MySQL", "Bootstrap"],
+    title: "TNUCHAMU Organization Platform (Contributor)",
+    url: "https://tnuchamu.org/",
+    description:
+      "Global minyan coordination made simple — real-time updates, easy registration, and seamless logistics for every community.",
+    tech: ["React", "Express.js", "NEONDB", "POSTCSS", "Tailwind CSS"],
   },
   {
     id: 3,
     title: "SIDC: Car Tracking Management System",
     url: "#",
-    description: "Developed during internship - A comprehensive car tracking system with real-time monitoring and management capabilities.",
-    tech: ["React.js", "MySQL", "REST API", "JavaScript"],
+    description:
+      "Developed during internship - A comprehensive car tracking system with real-time monitoring and management capabilities.",
+    tech: ["Angular", "Typescript", "JavaScript"],
+  },
+  {
+    id: 3,
+    title: "Nihao Dashboard (Contributor)",
+    url: "https://nhexpress.info",
+    description:
+      "A comprehensive dashboard for tracking and managing the business operations of Nihao Express.",
+    tech: ["Angular", "Typescript", "JavaScript"],
   },
 ];
 
@@ -59,14 +94,30 @@ const technicalSkills = [
   { name: "Python", icon: Server, level: 75 },
   { name: "MySQL", icon: Database, level: 85 },
   { name: "PostgreSQL", icon: Database, level: 80 },
-  { name: "Git", icon: GitBranch, level: 85 },
+  { name: "GitHub", icon: GitBranch, level: 85 },
 ];
 
 const softSkills = [
-  { name: "Collaboration & Teamwork", icon: Users, description: "Experienced in Agile environments" },
-  { name: "Attention to Detail", icon: Target, description: "Precise and thorough in execution" },
-  { name: "Adaptability", icon: Zap, description: "Quick learner with new technologies" },
-  { name: "Communication", icon: MessageSquare, description: "Clear and effective communicator" },
+  {
+    name: "Collaboration & Teamwork",
+    icon: Users,
+    description: "Experienced in Agile environments",
+  },
+  {
+    name: "Attention to Detail",
+    icon: Target,
+    description: "Precise and thorough in execution",
+  },
+  {
+    name: "Adaptability",
+    icon: Zap,
+    description: "Quick learner with new technologies",
+  },
+  {
+    name: "Communication",
+    icon: MessageSquare,
+    description: "Clear and effective communicator",
+  },
 ];
 
 const certifications = [
@@ -85,13 +136,14 @@ export default function Portfolio() {
   const aboutRef = useRef(null);
   const heroInView = useInView(heroRef, { once: true });
   const aboutInView = useInView(aboutRef, { once: true, margin: "-100px" });
-  
-  const summaryText = "Versatile and results-driven Frontend Web Developer with practical experience in building web applications, including a car tracking management system developed during a professional internship.";
+
+  const summaryText =
+    "Versatile and results-driven Frontend Web Developer with practical experience in building web applications, including a car tracking management system developed during a professional internship.";
   const { displayedText: typedSummary, isComplete } = useTypingEffect(
     summaryText,
     30,
     aboutInView,
-    500
+    500,
   );
 
   const scrollToSection = (sectionId: string) => {
@@ -105,8 +157,16 @@ export default function Portfolio() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["home", "about", "experience", "projects", "skills", "education", "contact"];
-      const current = sections.find(section => {
+      const sections = [
+        "home",
+        "about",
+        "experience",
+        "projects",
+        "skills",
+        "education",
+        "contact",
+      ];
+      const current = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -115,7 +175,7 @@ export default function Portfolio() {
         return false;
       });
       if (current) setActiveSection(current);
-      
+
       setShowScrollTop(window.scrollY > 500);
     };
 
@@ -141,10 +201,18 @@ export default function Portfolio() {
               animate={{ opacity: 1, x: 0 }}
               className="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70"
             >
-              MAC
+              MC
             </motion.div>
             <div className="hidden md:flex items-center gap-1">
-              {["home", "about", "experience", "projects", "skills", "education", "contact"].map((section, i) => (
+              {[
+                "home",
+                "about",
+                "experience",
+                "projects",
+                "skills",
+                "education",
+                "contact",
+              ].map((section, i) => (
                 <motion.button
                   key={section}
                   initial={{ opacity: 0, y: -20 }}
@@ -152,8 +220,8 @@ export default function Portfolio() {
                   transition={{ delay: i * 0.1 }}
                   onClick={() => scrollToSection(section)}
                   className={`px-4 py-2 rounded-md text-sm font-medium capitalize transition-all duration-300 ${
-                    activeSection === section 
-                      ? "bg-primary text-primary-foreground shadow-md" 
+                    activeSection === section
+                      ? "bg-primary text-primary-foreground shadow-md"
                       : "text-foreground hover-elevate"
                   }`}
                   data-testid={`nav-${section}`}
@@ -167,14 +235,22 @@ export default function Portfolio() {
               size="icon"
               className="md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={
+                mobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
               data-testid="button-mobile-menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </Button>
           </div>
         </div>
-        
+
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -183,13 +259,21 @@ export default function Portfolio() {
             className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl"
           >
             <div className="px-6 py-4 space-y-2">
-              {["home", "about", "experience", "projects", "skills", "education", "contact"].map((section) => (
+              {[
+                "home",
+                "about",
+                "experience",
+                "projects",
+                "skills",
+                "education",
+                "contact",
+              ].map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
                   className={`w-full text-left px-4 py-3 rounded-md text-sm font-medium capitalize transition-all duration-300 ${
-                    activeSection === section 
-                      ? "bg-primary text-primary-foreground" 
+                    activeSection === section
+                      ? "bg-primary text-primary-foreground"
                       : "text-foreground hover-elevate"
                   }`}
                   data-testid={`mobile-nav-${section}`}
@@ -203,44 +287,54 @@ export default function Portfolio() {
       </nav>
 
       <motion.div style={{ opacity, scale }}>
-        <section id="home" ref={heroRef} className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-          <motion.div 
-            style={{ y }} 
-            className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" 
+        <section
+          id="home"
+          ref={heroRef}
+          className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16"
+        >
+          <motion.div
+            style={{ y }}
+            className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5"
           />
-          <motion.div 
-            style={{ y: useTransform(scrollYProgress, [0, 0.3], [0, 100]) }} 
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(76,29,149,0.1),transparent_50%)]" 
+          <motion.div
+            style={{ y: useTransform(scrollYProgress, [0, 0.3], [0, 100]) }}
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(76,29,149,0.1),transparent_50%)]"
           />
-          
+
           <div className="max-w-4xl mx-auto px-6 lg:px-16 text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
-              animate={heroInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+              animate={
+                heroInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.5 }
+              }
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <motion.h1
+              <h1
                 className="text-6xl md:text-8xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary via-foreground to-primary"
-                initial={{ opacity: 0 }}
-                animate={heroInView ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 1, delay: 0.2 }}
+                style={{ overflow: "visible" }} // ← prevent clipping
               >
-                {heroInView && "Mark Angelo D. Culiat".split("").map((char, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 + i * 0.05 }}
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
-                ))}
-              </motion.h1>
+                {heroInView &&
+                  "Mark Culiat".split("").map((char, i) => (
+                    <motion.span
+                      key={i}
+                      initial={{ opacity: 0, y: 50 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.3 + i * 0.05 }}
+                      style={{ display: "inline-block" }} // ← required for y transform on inline elements
+                    >
+                      {char === " " ? "\u00A0" : char}
+                    </motion.span>
+                  ))}
+              </h1>
             </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={
+                heroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
               transition={{ duration: 0.8, delay: 1.5 }}
               className="text-2xl md:text-4xl font-semibold mb-8 text-muted-foreground"
             >
@@ -249,7 +343,9 @@ export default function Portfolio() {
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={
+                heroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
               transition={{ duration: 0.8, delay: 1.8 }}
               className="flex flex-wrap justify-center gap-4 mb-12"
             >
@@ -294,14 +390,34 @@ export default function Portfolio() {
               transition={{ duration: 1, delay: 2.2 }}
               className="flex justify-center gap-4"
             >
-              <Button variant="default" size="lg" className="gap-2" asChild data-testid="button-github">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <Button
+                variant="default"
+                size="lg"
+                className="gap-2"
+                asChild
+                data-testid="button-github"
+              >
+                <a
+                  href="https://github.com/markclt12"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Github className="w-5 h-5" />
                   GitHub
                 </a>
               </Button>
-              <Button variant="default" size="lg" className="gap-2" asChild data-testid="button-linkedin">
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+              <Button
+                variant="default"
+                size="lg"
+                className="gap-2"
+                asChild
+                data-testid="button-linkedin"
+              >
+                <a
+                  href="https://www.linkedin.com/in/mark-angelo-culiat-273213363?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Linkedin className="w-5 h-5" />
                   LinkedIn
                 </a>
@@ -311,7 +427,12 @@ export default function Portfolio() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 2.5, repeat: Infinity, repeatType: "reverse" }}
+              transition={{
+                duration: 1,
+                delay: 2.5,
+                repeat: Infinity,
+                repeatType: "reverse",
+              }}
               className="absolute bottom-12 left-1/2 -translate-x-1/2"
             >
               <ChevronDown className="w-8 h-8 text-muted-foreground" />
@@ -323,36 +444,48 @@ export default function Portfolio() {
       <section id="about" ref={aboutRef} className="py-24 relative">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" data-testid="heading-about">About Me</h2>
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-12 text-center"
+              data-testid="heading-about"
+            >
+              About Me
+            </h2>
           </AnimatedSection>
 
           <div className="grid md:grid-cols-5 gap-12">
             <AnimatedSection className="md:col-span-2">
               <h3 className="text-2xl font-semibold mb-6">Summary</h3>
             </AnimatedSection>
-            
+
             <AnimatedSection className="md:col-span-3">
               <div className="max-w-prose space-y-4 text-lg text-muted-foreground">
                 <p className="min-h-[7rem]">
                   {typedSummary}
-                  {!isComplete && <span className="inline-block w-0.5 h-6 bg-primary ml-1 animate-pulse" />}
+                  {!isComplete && (
+                    <span className="inline-block w-0.5 h-6 bg-primary ml-1 animate-pulse" />
+                  )}
                 </p>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
-                  animate={isComplete ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  animate={
+                    isComplete ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+                  }
                   transition={{ duration: 0.6 }}
                 >
-                  Currently studying Full-Stack development to deepen knowledge, gain hands-on experience, and support personal projects. 
-                  Demonstrates strong freelance experience across multiple domains such as Machine Learning, Deep Learning, and AutoCAD design, 
-                  with a proven ability to deliver high-quality, deadline-driven projects.
+                  Currently studying Full-Stack development to deepen knowledge,
+                  gain hands-on experience, and support personal projects.
+                  Demonstrates strong freelance experience across multiple
+                  domains such as Machine Learning, Deep Learning, and AutoCAD
+                  design, with a proven ability to deliver high-quality,
+                  deadline-driven projects.
                 </motion.p>
               </div>
 
               <div className="grid grid-cols-3 gap-6 mt-12">
                 {[
-                  { number: "2+", label: "Years Experience" },
+                  { number: "1+", label: "Years Experience" },
                   { number: "3+", label: "Projects Completed" },
-                  { number: "4+", label: "Certifications" },
+                  
                 ].map((stat, i) => (
                   <motion.div
                     key={i}
@@ -362,8 +495,15 @@ export default function Portfolio() {
                     transition={{ duration: 0.5, delay: i * 0.1 }}
                     className="text-center"
                   >
-                    <div className="text-4xl font-bold text-primary mb-2" data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>{stat.number}</div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
+                    <div
+                      className="text-4xl font-bold text-primary mb-2"
+                      data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {stat.number}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {stat.label}
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -375,7 +515,12 @@ export default function Portfolio() {
       <section id="experience" className="py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center" data-testid="heading-experience">Experience</h2>
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-16 text-center"
+              data-testid="heading-experience"
+            >
+              Experience
+            </h2>
           </AnimatedSection>
 
           <div className="relative">
@@ -385,27 +530,43 @@ export default function Portfolio() {
               <AnimatedSection>
                 <Card className="relative ml-16 md:ml-0 md:w-[calc(50%-2rem)] p-8 hover-elevate transition-all duration-300 bg-card/50 backdrop-blur-sm border-card-border">
                   <div className="absolute -left-12 md:-left-16 top-8 w-8 h-8 rounded-full bg-primary border-4 border-background shadow-lg" />
-                  
+
                   <div className="flex items-start gap-4 mb-4">
                     <Briefcase className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                     <div>
-                      <h3 className="text-xl font-semibold mb-1" data-testid="text-internship-title">Frontend Web Developer Intern</h3>
-                      <p className="text-sm text-muted-foreground mb-4">Professional Internship</p>
+                      <h3
+                        className="text-xl font-semibold mb-1"
+                        data-testid="text-internship-title"
+                      >
+                        Frontend Web Developer Intern
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Professional Internship
+                      </p>
                     </div>
                   </div>
 
-                  <h4 className="font-semibold mb-3 text-lg">SIDC: Car Tracking Management System</h4>
+                  <h4 className="font-semibold mb-3 text-lg">
+                    SIDC: Car Tracking Management System
+                  </h4>
                   <p className="text-muted-foreground mb-4">
-                    Developed a comprehensive car tracking management system with real-time monitoring capabilities, 
-                    user management, and data visualization features.
+                    Developed a comprehensive car tracking management system
+                    with real-time monitoring capabilities, user management, and
+                    data visualization features.
                   </p>
 
                   <div className="flex flex-wrap gap-2">
-                    {["React.js", "MySQL", "JavaScript", "REST API"].map((tech) => (
-                      <Badge key={tech} variant="secondary" data-testid={`badge-tech-${tech.toLowerCase().replace(/\s+/g, '-')}`}>
-                        {tech}
-                      </Badge>
-                    ))}
+                    {["Angular", "Typescript", "HTML", "SCSS"].map(
+                      (tech) => (
+                        <Badge
+                          key={tech}
+                          variant="secondary"
+                          data-testid={`badge-tech-${tech.toLowerCase().replace(/\s+/g, "-")}`}
+                        >
+                          {tech}
+                        </Badge>
+                      ),
+                    )}
                   </div>
                 </Card>
               </AnimatedSection>
@@ -413,37 +574,58 @@ export default function Portfolio() {
               <AnimatedSection>
                 <Card className="relative ml-16 md:ml-auto md:w-[calc(50%-2rem)] p-8 hover-elevate transition-all duration-300 bg-card/50 backdrop-blur-sm border-card-border">
                   <div className="absolute -left-12 md:left-auto md:-right-16 top-8 w-8 h-8 rounded-full bg-primary border-4 border-background shadow-lg" />
-                  
+
                   <div className="flex items-start gap-4 mb-4">
                     <Database className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                     <div>
-                      <h3 className="text-xl font-semibold mb-1" data-testid="text-mysql-training">MySQL Database Training</h3>
-                      <p className="text-sm text-muted-foreground mb-4">Technical Certification</p>
+                      <h3
+                        className="text-xl font-semibold mb-1"
+                        data-testid="text-mysql-training"
+                      >
+                        MySQL Database Training
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Technical Certification/Professional Internship
+                      </p>
                     </div>
                   </div>
 
                   <ul className="space-y-2 text-muted-foreground mb-4">
                     <li className="flex gap-2">
                       <span className="text-primary mt-1">•</span>
-                      <span>Relational Database fundamentals and MySQL Architecture</span>
+                      <span>
+                        Relational Database fundamentals and MySQL Architecture
+                      </span>
                     </li>
                     <li className="flex gap-2">
                       <span className="text-primary mt-1">•</span>
-                      <span>Data Types, Database Structure, SQL Constraints</span>
+                      <span>
+                        Data Types, Database Structure, SQL Constraints
+                      </span>
                     </li>
                     <li className="flex gap-2">
                       <span className="text-primary mt-1">•</span>
-                      <span>MySQL Scripting, Aggregate Functions, and Case Statements</span>
+                      <span>
+                        MySQL Scripting, Aggregate Functions, and Case
+                        Statements
+                      </span>
                     </li>
                     <li className="flex gap-2">
                       <span className="text-primary mt-1">•</span>
-                      <span>Developed and managed sample databases using SQL commands (SELECT, JOIN, GROUP BY)</span>
+                      <span>
+                        Developed and managed sample databases using SQL
+                        commands (SELECT, JOIN, GROUP BY)
+                      </span>
                     </li>
                   </ul>
 
                   <div className="flex flex-wrap gap-2">
                     {["MySQL", "SQL", "Database Design"].map((tech) => (
-                      <Badge key={tech} variant="secondary" data-testid={`badge-training-${tech.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <Badge
+                        key={tech}
+                        variant="secondary"
+                        data-testid={`badge-training-${tech.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
                         {tech}
                       </Badge>
                     ))}
@@ -458,7 +640,12 @@ export default function Portfolio() {
       <section id="projects" className="py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center" data-testid="heading-projects">Projects</h2>
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-16 text-center"
+              data-testid="heading-projects"
+            >
+              Projects
+            </h2>
           </AnimatedSection>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -474,41 +661,53 @@ export default function Portfolio() {
                   whileHover={{ y: -8, scale: 1.02 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <Card 
+                  <Card
                     className="group h-full p-6 hover-elevate transition-all duration-300 cursor-pointer bg-card/50 backdrop-blur-sm border-card-border"
                     data-testid={`card-project-${project.id}`}
                   >
-                  <div className="flex items-start justify-between mb-4">
-                    <Code2 className="w-8 h-8 text-primary" />
-                    {project.url !== "#" && (
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
-                        asChild
-                        data-testid={`button-project-link-${project.id}`}
-                      >
-                        <a href={project.url} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
-                      </Button>
-                    )}
-                  </div>
+                    <div className="flex items-start justify-between mb-4">
+                      <Code2 className="w-8 h-8 text-primary" />
+                      {project.url !== "#" && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity"
+                          asChild
+                          data-testid={`button-project-link-${project.id}`}
+                        >
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        </Button>
+                      )}
+                    </div>
 
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors" data-testid={`text-project-title-${project.id}`}>
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                    {project.description}
-                  </p>
+                    <h3
+                      className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors"
+                      data-testid={`text-project-title-${project.id}`}
+                    >
+                      {project.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+                      {project.description}
+                    </p>
 
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tech.map((tech) => (
-                      <Badge key={tech} variant="secondary" className="text-xs" data-testid={`badge-project-tech-${tech.toLowerCase().replace(/\s+/g, '-')}`}>
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
+                    <div className="flex flex-wrap gap-2 mt-auto">
+                      {project.tech.map((tech) => (
+                        <Badge
+                          key={tech}
+                          variant="secondary"
+                          className="text-xs"
+                          data-testid={`badge-project-tech-${tech.toLowerCase().replace(/\s+/g, "-")}`}
+                        >
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
                   </Card>
                 </motion.div>
               </motion.div>
@@ -520,7 +719,12 @@ export default function Portfolio() {
       <section id="skills" className="py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center" data-testid="heading-skills">Skills</h2>
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-16 text-center"
+              data-testid="heading-skills"
+            >
+              Skills
+            </h2>
           </AnimatedSection>
 
           <div className="grid lg:grid-cols-2 gap-12 mb-16">
@@ -538,9 +742,16 @@ export default function Portfolio() {
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-3">
                         <skill.icon className="w-5 h-5 text-primary" />
-                        <span className="font-medium" data-testid={`text-skill-${skill.name.toLowerCase().replace(/\s+/g, '-')}`}>{skill.name}</span>
+                        <span
+                          className="font-medium"
+                          data-testid={`text-skill-${skill.name.toLowerCase().replace(/\s+/g, "-")}`}
+                        >
+                          {skill.name}
+                        </span>
                       </div>
-                      <span className="text-sm text-muted-foreground">{skill.level}%</span>
+                      <span className="text-sm text-muted-foreground">
+                        {skill.level}%
+                      </span>
                     </div>
                     <div className="h-2 bg-muted rounded-full overflow-hidden">
                       <motion.div
@@ -549,7 +760,7 @@ export default function Portfolio() {
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: i * 0.1 + 0.3 }}
                         className="h-full bg-primary rounded-full"
-                        data-testid={`progress-skill-${skill.name.toLowerCase().replace(/\s+/g, '-')}`}
+                        data-testid={`progress-skill-${skill.name.toLowerCase().replace(/\s+/g, "-")}`}
                       />
                     </div>
                   </motion.div>
@@ -573,14 +784,19 @@ export default function Portfolio() {
                       transition={{ duration: 0.3 }}
                       style={{ perspective: 1000 }}
                     >
-                      <Card className="p-6 hover-elevate transition-all duration-300 bg-card/50 backdrop-blur-sm" data-testid={`card-soft-skill-${skill.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <Card
+                        className="p-6 hover-elevate transition-all duration-300 bg-card/50 backdrop-blur-sm"
+                        data-testid={`card-soft-skill-${skill.name.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
                         <div className="flex items-start gap-4">
                           <div className="p-3 rounded-lg bg-primary/10">
                             <skill.icon className="w-6 h-6 text-primary" />
                           </div>
                           <div>
                             <h4 className="font-semibold mb-1">{skill.name}</h4>
-                            <p className="text-sm text-muted-foreground">{skill.description}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {skill.description}
+                            </p>
                           </div>
                         </div>
                       </Card>
@@ -593,9 +809,22 @@ export default function Portfolio() {
 
           <AnimatedSection>
             <Card className="p-8 bg-card/50 backdrop-blur-sm">
-              <h3 className="text-xl font-semibold mb-6">Additional Tools & Technologies</h3>
+              <h3 className="text-xl font-semibold mb-6">
+                Additional Tools, Technologies, and Methods
+              </h3>
               <div className="flex flex-wrap gap-3">
-                {["Bootstrap", "Tailwind CSS", "Postman", "Odoo 18", "REST API", "Agile/Scrum", "Machine Learning", "AutoCAD"].map((tool, i) => (
+                {[
+                  "Bootstrap",
+                  "Tailwind CSS",
+                  "Postman",
+                  "Odoo 18",
+                  "REST API",
+                  "Agile/Scrum",
+                  "Drizzle ORM",
+                  "Docker",                  
+                  "GitHub",
+                  
+                ].map((tool, i) => (
                   <motion.div
                     key={tool}
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -604,7 +833,11 @@ export default function Portfolio() {
                     transition={{ duration: 0.3, delay: i * 0.05 }}
                     whileHover={{ scale: 1.1 }}
                   >
-                    <Badge variant="outline" className="text-sm px-4 py-2 hover-elevate cursor-default" data-testid={`badge-tool-${tool.toLowerCase().replace(/\s+/g, '-')}`}>
+                    <Badge
+                      variant="outline"
+                      className="text-sm px-4 py-2 hover-elevate cursor-default"
+                      data-testid={`badge-tool-${tool.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
                       {tool}
                     </Badge>
                   </motion.div>
@@ -618,7 +851,12 @@ export default function Portfolio() {
       <section id="education" className="py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center" data-testid="heading-education">Education & Achievements</h2>
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-16 text-center"
+              data-testid="heading-education"
+            >
+              Education & Achievements
+            </h2>
           </AnimatedSection>
 
           <div className="grid lg:grid-cols-2 gap-12">
@@ -629,14 +867,24 @@ export default function Portfolio() {
                     <GraduationCap className="w-8 h-8 text-primary" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-semibold mb-2" data-testid="text-degree">BS Computer Engineering</h3>
-                    <p className="text-muted-foreground">Batangas State University</p>
-                    <p className="text-sm text-muted-foreground">Alangilan Campus</p>
+                    <h3
+                      className="text-2xl font-semibold mb-2"
+                      data-testid="text-degree"
+                    >
+                      BS Computer Engineering
+                    </h3>
+                    <p className="text-muted-foreground">
+                      Batangas State University
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Alangilan Campus
+                    </p>
                   </div>
                 </div>
                 <p className="text-muted-foreground">
-                  Comprehensive education in computer engineering fundamentals, software development, 
-                  hardware architecture, and modern computing technologies.
+                  Comprehensive education in computer engineering fundamentals,
+                  software development, hardware architecture, and modern
+                  computing technologies.
                 </p>
               </Card>
             </AnimatedSection>
@@ -671,14 +919,23 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="contact" className="py-24 bg-gradient-to-br from-primary/10 via-background to-accent/10 relative overflow-hidden">
+      <section
+        id="contact"
+        className="py-24 bg-gradient-to-br from-primary/10 via-background to-accent/10 relative overflow-hidden"
+      >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(76,29,149,0.15),transparent_50%)]" />
-        
+
         <div className="max-w-4xl mx-auto px-6 lg:px-16 text-center relative z-10">
           <AnimatedSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="heading-contact">Let's Work Together</h2>
+            <h2
+              className="text-4xl md:text-5xl font-bold mb-6"
+              data-testid="heading-contact"
+            >
+              Let's Work Together
+            </h2>
             <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+              I'm always open to discussing new projects, creative ideas, or
+              opportunities to be part of your vision.
             </p>
           </AnimatedSection>
 
@@ -688,14 +945,22 @@ export default function Portfolio() {
                 whileHover={{ scale: 1.05, y: -4 }}
                 transition={{ duration: 0.3 }}
               >
-                <Card className="p-6 hover-elevate transition-all duration-300 group cursor-pointer bg-card/50 backdrop-blur-sm" data-testid="card-contact-email">
-                  <a href="mailto:markangeloculiat@gmail.com" className="flex items-center gap-4">
+                <Card
+                  className="p-6 hover-elevate transition-all duration-300 group cursor-pointer bg-card/50 backdrop-blur-sm"
+                  data-testid="card-contact-email"
+                >
+                  <a
+                    href="mailto:markangeloculiat@gmail.com"
+                    className="flex items-center gap-4"
+                  >
                     <div className="p-4 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
                       <Mail className="w-6 h-6 text-primary" />
                     </div>
                     <div className="text-left">
                       <div className="font-semibold mb-1">Email</div>
-                      <div className="text-sm text-muted-foreground">markangeloculiat@gmail.com</div>
+                      <div className="text-sm text-muted-foreground">
+                        markangeloculiat@gmail.com
+                      </div>
                     </div>
                   </a>
                 </Card>
@@ -705,14 +970,19 @@ export default function Portfolio() {
                 whileHover={{ scale: 1.05, y: -4 }}
                 transition={{ duration: 0.3 }}
               >
-                <Card className="p-6 hover-elevate transition-all duration-300 group cursor-pointer bg-card/50 backdrop-blur-sm" data-testid="card-contact-phone">
+                <Card
+                  className="p-6 hover-elevate transition-all duration-300 group cursor-pointer bg-card/50 backdrop-blur-sm"
+                  data-testid="card-contact-phone"
+                >
                   <a href="tel:09935613776" className="flex items-center gap-4">
                     <div className="p-4 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
                       <Phone className="w-6 h-6 text-primary" />
                     </div>
                     <div className="text-left">
                       <div className="font-semibold mb-1">Phone</div>
-                      <div className="text-sm text-muted-foreground">09935613776</div>
+                      <div className="text-sm text-muted-foreground">
+                        09935613776
+                      </div>
                     </div>
                   </a>
                 </Card>
@@ -722,14 +992,34 @@ export default function Portfolio() {
 
           <AnimatedSection>
             <div className="flex justify-center gap-4">
-              <Button variant="default" size="lg" className="gap-2" asChild data-testid="button-contact-github">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <Button
+                variant="default"
+                size="lg"
+                className="gap-2"
+                asChild
+                data-testid="button-contact-github"
+              >
+                <a
+                  href="https://github.com/markclt12"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Github className="w-5 h-5" />
                   GitHub
                 </a>
               </Button>
-              <Button variant="default" size="lg" className="gap-2" asChild data-testid="button-contact-linkedin">
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+              <Button
+                variant="default"
+                size="lg"
+                className="gap-2"
+                asChild
+                data-testid="button-contact-linkedin"
+              >
+                <a
+                  href="https://www.linkedin.com/in/mark-angelo-culiat-273213363?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Linkedin className="w-5 h-5" />
                   LinkedIn
                 </a>

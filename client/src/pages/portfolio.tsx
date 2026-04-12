@@ -823,6 +823,8 @@ export default function Portfolio() {
                   "Drizzle ORM",
                   "Docker",                  
                   "GitHub",
+                  "Twilio",
+                  "WhatsApp Business Management",
                   
                 ].map((tool, i) => (
                   <motion.div

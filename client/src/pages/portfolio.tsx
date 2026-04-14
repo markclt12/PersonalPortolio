@@ -138,7 +138,7 @@ export default function Portfolio() {
   const aboutInView = useInView(aboutRef, { once: true, margin: "-100px" });
 
   const summaryText =
-    "Junior Frontend Web Developer with proven experience contributing to live production websites, including tnuchamu.org, app.bestoutfitstoday.com, and nhexpress.info. Skilled in building responsive, user-centered interfaces with a strong focus on performance, usability, and clean code.";
+    "Junior Software Engineer with proven experience contributing to live production websites, including tnuchamu.org, app.bestoutfitstoday.com, and nhexpress.info. Skilled in building responsive, user-centered interfaces with a strong focus on performance, usability, and clean code.";
   const { displayedText: typedSummary, isComplete } = useTypingEffect(
     summaryText,
     30,

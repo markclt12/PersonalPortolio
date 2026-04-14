@@ -65,7 +65,7 @@ const projects = [
     title: "TNUCHAMU Organization Platform (Contributor)",
     url: "https://tnuchamu.org/",
     description:
-      "Global minyan coordination made simple — real-time updates, easy registration, and seamless logistics for every community.",
+      "Global minyan coordination made simple — real-time updates, easy registration, and seamless shiva listing for every community.",
     tech: ["React", "Express.js", "NEONDB", "POSTCSS", "Tailwind CSS"],
   },
   {
@@ -82,7 +82,7 @@ const projects = [
     url: "https://nhexpress.info",
     description:
       "A comprehensive dashboard for tracking and managing the business operations of Nihao Express.",
-    tech: ["Angular", "Typescript", "JavaScript"],
+    tech: ["React", "Typescript", "JavaScript", "Node.js", "Express.js", "POSTCSS", "Tailwind CSS"],
   },
 ];
 
@@ -138,7 +138,7 @@ export default function Portfolio() {
   const aboutInView = useInView(aboutRef, { once: true, margin: "-100px" });
 
   const summaryText =
-    "Versatile and results-driven Frontend Web Developer with practical experience in building web applications, including a car tracking management system developed during a professional internship.";
+    "Junior Frontend Web Developer with proven experience contributing to live production websites, including tnuchamu.org, app.bestoutfitstoday.com, and nhexpress.info. Skilled in building responsive, user-centered interfaces with a strong focus on performance, usability, and clean code.";
   const { displayedText: typedSummary, isComplete } = useTypingEffect(
     summaryText,
     30,
@@ -472,12 +472,9 @@ export default function Portfolio() {
                   }
                   transition={{ duration: 0.6 }}
                 >
-                  Currently studying Full-Stack development to deepen knowledge,
-                  gain hands-on experience, and support personal projects.
-                  Demonstrates strong freelance experience across multiple
-                  domains such as Machine Learning, Deep Learning, and AutoCAD
-                  design, with a proven ability to deliver high-quality,
-                  deadline-driven projects.
+                  Developed a car tracking management system during a professional internship, applying real-world problem-solving and modern development practices.
+
+Actively advancing in Full-Stack Development, with a passion for continuous learning and delivering high-quality web solutions that create real impact.
                 </motion.p>
               </div>
 

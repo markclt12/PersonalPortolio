@@ -87,14 +87,13 @@ const projects = [
 ];
 
 const technicalSkills = [
-  { name: "React.js (v18)", icon: Code2, level: 90 },
-  { name: "Angular", icon: Code2, level: 85 },
-  { name: "JavaScript/HTML/CSS", icon: Code2, level: 95 },
-  { name: "Node.js", icon: Server, level: 80 },
-  { name: "Python", icon: Server, level: 75 },
-  { name: "MySQL", icon: Database, level: 85 },
-  { name: "PostgreSQL", icon: Database, level: 80 },
-  { name: "GitHub", icon: GitBranch, level: 85 },
+  { name: "React", icon: Code2},
+  { name: "Angular", icon: Code2},
+  { name: "JavaScript/HTML/CSS", icon: Code2},
+  { name: "Node.js", icon: Server},
+  { name: "Python", icon: Server},
+  { name: "MySQL", icon: Database},
+  { name: "PostgreSQL", icon: Database},
 ];
 
 const softSkills = [
@@ -338,7 +337,7 @@ export default function Portfolio() {
               transition={{ duration: 0.8, delay: 1.5 }}
               className="text-2xl md:text-4xl font-semibold mb-8 text-muted-foreground"
             >
-              Frontend Web Developer
+              Junior Software Engineer
             </motion.p>
 
             <motion.div
@@ -746,19 +745,6 @@ Actively advancing in Full-Stack Development, with a passion for continuous lear
                           {skill.name}
                         </span>
                       </div>
-                      <span className="text-sm text-muted-foreground">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: i * 0.1 + 0.3 }}
-                        className="h-full bg-primary rounded-full"
-                        data-testid={`progress-skill-${skill.name.toLowerCase().replace(/\s+/g, "-")}`}
-                      />
                     </div>
                   </motion.div>
                 ))}

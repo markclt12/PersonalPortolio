@@ -54,7 +54,7 @@ const AnimatedSection = ({
 const projects = [
   {
     id: 1,
-    title: "Best Outfits Today (Contributor)",
+    title: "Best Outfits Today (Main Contributor)",
     url: "https://app.bestoutfitstoday.com/",
     description:
       "A modern web application for fashion and outfit recommendations with an intuitive user interface.",
@@ -62,7 +62,7 @@ const projects = [
   },
   {
     id: 2,
-    title: "TNUCHAMU Organization Platform (Contributor)",
+    title: "TNUCHAMU Organization Platform (Main Contributor)",
     url: "https://tnuchamu.org/",
     description:
       "Global minyan coordination made simple — real-time updates, easy registration, and seamless shiva listing for every community.",
@@ -82,7 +82,7 @@ const projects = [
     url: "https://nhexpress.info",
     description:
       "A comprehensive dashboard for tracking and managing the business operations of Nihao Express.",
-    tech: ["React", "Typescript", "JavaScript", "Node.js", "Express.js", "POSTCSS", "Tailwind CSS"],
+    tech: ["React", "Typescript", "JavaScript", "Node.js", "Express.js", "POSTCSS", "Tailwind CSS", "Odoo 18"],
   },
 ];
 

@@ -82,7 +82,7 @@ const projects = [
     url: "https://nhexpress.info",
     description:
       "A comprehensive dashboard for tracking and managing the business operations of Nihao Express.",
-    tech: ["React", "Typescript", "JavaScript", "Node.js", "Express.js", "POSTCSS", "Tailwind CSS", "Odoo 18"],
+    tech: ["React", "Typescript", "PostgreSQL", "Node.js", "Express.js", "POSTCSS", "Tailwind CSS", "Odoo 18"],
   },
 ];
 
@@ -480,7 +480,7 @@ Actively advancing in Full-Stack Development, with a passion for continuous lear
               <div className="grid grid-cols-3 gap-6 mt-12">
                 {[
                   { number: "1+", label: "Years Experience" },
-                  { number: "3+", label: "Projects Completed" },
+                  { number: "2+", label: "Projects Completed" },
                   
                 ].map((stat, i) => (
                   <motion.div

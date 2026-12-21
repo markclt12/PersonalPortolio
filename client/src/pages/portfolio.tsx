@@ -502,7 +502,7 @@ export default function Portfolio() {
       }`}
     >
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10 transition-[opacity,transform] duration-300 ease-out ${
+        className={`fixed top-0 left-0 right-0 z-50 glass-nav mobile-no-outline md:border-b md:border-white/10 transition-[opacity,transform] duration-300 ease-out ${
           showTopNav
             ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0 pointer-events-none md:translate-y-0 md:opacity-100 md:pointer-events-auto"

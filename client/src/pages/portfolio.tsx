@@ -502,10 +502,10 @@ export default function Portfolio() {
       }`}
     >
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10 transition-transform duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10 transition-[opacity,transform] duration-300 ease-out ${
           showTopNav
-            ? "translate-y-0"
-            : "-translate-y-full pointer-events-none md:translate-y-0 md:pointer-events-auto"
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0 pointer-events-none md:translate-y-0 md:opacity-100 md:pointer-events-auto"
         }`}
         aria-hidden={!showTopNav}
       >
@@ -1189,10 +1189,10 @@ export default function Portfolio() {
       </footer>
 
       <nav
-        className={`md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${
+        className={`md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[opacity,transform] duration-300 ease-out ${
           showMobileNav
-            ? "translate-y-0"
-            : "translate-y-full pointer-events-none"
+            ? "translate-y-0 opacity-100"
+            : "translate-y-full opacity-0 pointer-events-none"
         }`}
         aria-label="Mobile navigation"
         aria-hidden={!showMobileNav}

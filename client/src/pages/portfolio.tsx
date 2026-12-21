@@ -415,6 +415,11 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("home");
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 767px)").matches
+      : false,
+  );
   const { scrollYProgress } = useScroll();
   const heroRef = useRef(null);
   const aboutRef = useRef(null);
@@ -430,10 +435,13 @@ export default function Portfolio() {
     500,
   );
 
+  const showTopNav = !isMobile || activeSection === "home";
+  const showMobileNav = isMobile && activeSection !== "home";
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const headerOffset = 72;
+      const headerOffset = isMobile && sectionId !== "home" ? 16 : 72;
       const top =
         element.getBoundingClientRect().top + window.scrollY - headerOffset;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
@@ -468,6 +476,14 @@ export default function Portfolio() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const updateMobile = () => setIsMobile(media.matches);
+    updateMobile();
+    media.addEventListener("change", updateMobile);
+    return () => media.removeEventListener("change", updateMobile);
+  }, []);
+
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
 
@@ -480,8 +496,19 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0">
-      <nav className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
+    <div
+      className={`min-h-screen bg-background md:pb-0 ${
+        showMobileNav ? "pb-24" : "pb-0"
+      }`}
+    >
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10 transition-transform duration-300 ${
+          showTopNav
+            ? "translate-y-0"
+            : "-translate-y-full pointer-events-none md:translate-y-0 md:pointer-events-auto"
+        }`}
+        aria-hidden={!showTopNav}
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <div className="flex items-center justify-between h-16">
             <motion.div
@@ -1162,8 +1189,13 @@ export default function Portfolio() {
       </footer>
 
       <nav
-        className="md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className={`md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${
+          showMobileNav
+            ? "translate-y-0"
+            : "translate-y-full pointer-events-none"
+        }`}
         aria-label="Mobile navigation"
+        aria-hidden={!showMobileNav}
       >
         <div className="glass-nav rounded-2xl px-1.5 py-1.5 flex items-stretch justify-between gap-0.5">
           {navItems.map((item) => {
@@ -1197,7 +1229,9 @@ export default function Portfolio() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
-          className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-40"
+          className={`fixed right-4 md:bottom-8 md:right-8 z-40 ${
+            showMobileNav ? "bottom-24" : "bottom-8"
+          }`}
         >
           <Button
             variant="default"

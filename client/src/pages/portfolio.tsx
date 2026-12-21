@@ -24,9 +24,10 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Menu,
-  X,
   ArrowUp,
+  Home,
+  User,
+  Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -38,6 +39,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { useTypingEffect } from "@/hooks/use-typing-effect";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const AnimatedSection = ({
   children,
@@ -304,6 +306,15 @@ const CertificateSlider = ({ slides }: { slides: CertificateSlide[] }) => {
   );
 };
 
+const navItems = [
+  { id: "home", label: "Home", icon: Home },
+  { id: "about", label: "About", icon: User },
+  { id: "experience", label: "Work", icon: Briefcase },
+  { id: "skills", label: "Skills", icon: Code2 },
+  { id: "education", label: "Edu", icon: GraduationCap },
+  { id: "contact", label: "Contact", icon: Mail },
+] as const;
+
 const certifications: {
   title: string;
   detail?: string;
@@ -402,7 +413,6 @@ const certifications: {
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("home");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const { scrollYProgress } = useScroll();
@@ -423,9 +433,11 @@ export default function Portfolio() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      const headerOffset = 72;
+      const top =
+        element.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
       setActiveSection(sectionId);
-      setMobileMenuOpen(false);
     }
   };
 
@@ -468,8 +480,8 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-sm">
+    <div className="min-h-screen bg-background pb-24 md:pb-0">
+      <nav className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <div className="flex items-center justify-between h-16">
             <motion.div
@@ -480,88 +492,33 @@ export default function Portfolio() {
               MC
             </motion.div>
             <div className="hidden md:flex items-center gap-1">
-              {[
-                "home",
-                "about",
-                "experience",
-                "skills",
-                "education",
-                "contact",
-              ].map((section, i) => (
+              {navItems.map((item, i) => (
                 <motion.button
-                  key={section}
+                  key={item.id}
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  onClick={() => scrollToSection(section)}
+                  onClick={() => scrollToSection(item.id)}
                   className={`px-4 py-2 rounded-md text-sm font-medium capitalize transition-all duration-300 ${
-                    activeSection === section
+                    activeSection === item.id
                       ? "bg-primary text-primary-foreground shadow-md"
                       : "text-foreground hover-elevate"
                   }`}
                 >
-                  {section === "experience" ? "Experience" : section}
+                  {item.id === "experience" ? "Experience" : item.id}
                 </motion.button>
               ))}
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={
-                mobileMenuOpen
-                  ? "Close navigation menu"
-                  : "Open navigation menu"
-              }
-            >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </Button>
+            <ThemeToggle />
           </div>
         </div>
-
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl"
-          >
-            <div className="px-6 py-4 space-y-2">
-              {[
-                "home",
-                "about",
-                "experience",
-                "skills",
-                "education",
-                "contact",
-              ].map((section) => (
-                <button
-                  key={section}
-                  onClick={() => scrollToSection(section)}
-                  className={`w-full text-left px-4 py-3 rounded-md text-sm font-medium capitalize transition-all duration-300 ${
-                    activeSection === section
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground hover-elevate"
-                  }`}
-                >
-                  {section === "experience" ? "Experience" : section}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
       </nav>
 
       <motion.div style={{ opacity, scale }}>
         <section
           id="home"
           ref={heroRef}
-          className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16 bg-background"
+          className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16 bg-background scroll-mt-20"
         >
           <div className="max-w-4xl mx-auto px-6 lg:px-16 text-center relative z-10">
             <motion.div
@@ -620,7 +577,7 @@ export default function Portfolio() {
         </section>
       </motion.div>
 
-      <section id="about" ref={aboutRef} className="py-24 relative">
+      <section id="about" ref={aboutRef} className="py-24 relative scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
             <h2
@@ -637,11 +594,23 @@ export default function Portfolio() {
 
             <AnimatedSection className="md:col-span-3">
               <div className="max-w-prose space-y-4 text-lg text-muted-foreground">
-                <p className="min-h-[7rem]">
-                  {typedSummary}
-                  {!isComplete && (
-                    <span className="inline-block w-0.5 h-6 bg-primary ml-1 animate-pulse" />
-                  )}
+                <p className="grid">
+                  <span
+                    className="invisible col-start-1 row-start-1 select-none"
+                    aria-hidden="true"
+                  >
+                    {summaryText}
+                    <span className="inline-block w-0.5 h-6 ml-1" />
+                  </span>
+                  <span className="col-start-1 row-start-1">
+                    {typedSummary}
+                    {!isComplete && (
+                      <span
+                        className="inline-block w-0.5 h-6 bg-primary ml-1 animate-pulse"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </span>
                 </p>
               </div>
 
@@ -675,7 +644,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="experience" className="py-24 bg-muted/30">
+      <section id="experience" className="py-24 bg-muted/30 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
             <h2
@@ -817,7 +786,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="skills" className="py-24">
+      <section id="skills" className="py-24 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
             <h2
@@ -939,7 +908,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="education" className="py-24">
+      <section id="education" className="py-24 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <AnimatedSection>
             <h2
@@ -1085,7 +1054,7 @@ export default function Portfolio() {
 
       <section
         id="contact"
-        className="py-24 bg-muted/30"
+        className="py-24 bg-muted/30 scroll-mt-20"
       >
         <div className="max-w-4xl mx-auto px-6 lg:px-16 text-center">
           <AnimatedSection>
@@ -1192,12 +1161,43 @@ export default function Portfolio() {
         </div>
       </footer>
 
+      <nav
+        className="md:hidden fixed inset-x-0 bottom-0 z-50 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        aria-label="Mobile navigation"
+      >
+        <div className="glass-nav rounded-2xl px-1.5 py-1.5 flex items-stretch justify-between gap-0.5">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                aria-label={item.id === "experience" ? "Experience" : item.id === "education" ? "Education" : item.label}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-all duration-300 ${
+                  isActive
+                    ? "bg-primary/90 text-primary-foreground shadow-md"
+                    : "text-muted-foreground hover-elevate"
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span className="text-[10px] font-medium leading-none truncate w-full text-center">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
       {showScrollTop && (
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
-          className="fixed bottom-8 right-8 z-40"
+          className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-40"
         >
           <Button
             variant="default"

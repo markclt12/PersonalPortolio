@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
@@ -33,6 +34,9 @@ export default {
           foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
         },
         ring: "hsl(var(--ring) / <alpha-value>)",
+      },
+      ringOffsetColor: {
+        DEFAULT: "hsl(var(--background))",
       },
       fontFamily: {
         sans: ["var(--font-sans)"],

@@ -1,6 +1,7 @@
 import { Switch, Route } from "wouter";
 import Portfolio from "@/pages/portfolio";
 import NotFound from "@/pages/not-found";
+import { ThemeProvider } from "@/hooks/use-theme";
 
 function Router() {
   return (
@@ -12,5 +13,9 @@ function Router() {
 }
 
 export default function App() {
-  return <Router />;
+  return (
+    <ThemeProvider>
+      <Router />
+    </ThemeProvider>
+  );
 }

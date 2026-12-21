@@ -2,43 +2,15 @@
 
 Professional portfolio website for **Mark Angelo D. Culiat**, a Full-Stack Developer based in Batangas City, Philippines.
 
-The site is a single-page React app that presents experience, live production work, skills, education, certificates, and contact details. Content lives in the frontend, with scroll-triggered animations, a responsive layout, and a fixed navigation bar.
+The site is a single-page React app that presents experience, live production work, skills, education, certificates, and contact details. Content lives in the frontend, with scroll-triggered animations, a responsive layout, a fixed navigation bar, and a light/dark mode toggle.
 
 This README lives in the local project and describes the current local UI.
 
 ## UI
 
-Screenshots captured from the local app at `http://localhost:5000`, from Home through Contact.
+Overview of the portfolio sections tied to the site navigation, from Home through Contact.
 
-### Home
-
-![Home section with name and Full-Stack Developer title](docs/screenshots/home.png)
-
-### About
-
-![About section with summary and experience stats](docs/screenshots/about.png)
-
-### Experience
-
-![Experience and Projects section with MySQL training](docs/screenshots/experience.png)
-
-### Projects
-
-![Project cards for live production work](docs/screenshots/projects.png)
-
-### Skills
-
-![Skills section with grouped technical skills](docs/screenshots/skills.png)
-
-### Education
-
-![Education and Achievements cards](docs/screenshots/education.png)
-
-![Expanded certificate card with image slider](docs/screenshots/certificate.png)
-
-### Contact
-
-![Contact section with email, phone, GitHub, and LinkedIn](docs/screenshots/contact.png)
+![Portfolio overview showing Home, About, Projects, Skills, Education, and Contact](docs/screenshots/overview.jpeg)
 
 ## About the site
 
@@ -50,6 +22,8 @@ Visitors can move through these sections:
 - **Skills** — Grouped technical skills, soft skills, and additional tools
 - **Education** — Expandable degree and certificate cards, with image sliders for certificates
 - **Contact** — Email, phone, GitHub, and LinkedIn
+
+The navigation bar includes a light/dark mode toggle. Dark mode is the default, and a later choice is saved in the browser. On mobile, section links sit in a glass bar at the bottom of the screen.
 
 Featured projects on the local site:
 
@@ -126,7 +100,7 @@ client/                      React app
   src/components/ui/         Button, card, badge, and carousel
   src/hooks/                 Typing effect hook
   index.html                 Page title, meta tags, and fonts
-docs/screenshots/            UI captures used in this README
+docs/screenshots/            Overview image used in this README
 server/                      Express server
   index.ts                   App bootstrap and port 5000
   vite.ts                    Vite dev middleware and static serving
@@ -148,7 +122,7 @@ Most portfolio copy lives in `client/src/pages/portfolio.tsx`:
 
 Add or replace certificate images in `client/public/certificates/` and point each `image` field at `/certificates/<filename>`.
 
-SEO title and description are in `client/index.html`. Theme colors and fonts are in `client/src/index.css`.
+SEO title and description are in `client/index.html`. Theme colors and fonts are in `client/src/index.css`. Light and dark mode tokens live there as well.
 
 ## Deployment
 

@@ -94,6 +94,13 @@ const projects = [
       "Includes Admin, Teachers, and Student portals. The Enrollment Form is a highly configurable solution designed to give administrators full control over the entire enrollment process. Nearly every aspect, from fields and sections to layout and validation, can be customized without code, allowing schools to easily adapt the form to different requirements, grade levels, and workflows.",
   },
   {
+    id: 7,
+    title: "Molaro",
+    url: "https://molaro.app",
+    description:
+      "A dental clinic operations product for Philippine practices: staff run patients, appointments, charting, labs, inventory, and clinic money in /app, while patients use a portal and guest booking. Prospects can try the same clinic UI in a browser-only /demo, and solo dentists can use the separate Molaro Free mobile app, which keeps records encrypted on the device with no account or backend.",
+  },
+  {
     id: 1,
     title: "Best Outfits Today (Main Contributor)",
     url: "https://app.bestoutfitstoday.com/",
